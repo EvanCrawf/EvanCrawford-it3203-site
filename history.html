@@ -97,6 +97,23 @@
       on UDP. QUIC sets up connections faster and handles lost packets better, which helps
       mobile users who switch between Wi-Fi and cellular data.
     </p>
+        <!-- Milestone 3: How versions are chosen and where HTTP is going -->
+    <h2>How a Browser Picks a Version</h2>
+    <p>
+      Users never choose an HTTP version themselves. When a browser connects over HTTPS, the
+      browser and server agree on a version during the TLS handshake using a feature called
+      <strong>ALPN</strong> (Application-Layer Protocol Negotiation). If the server also supports
+      HTTP/3, it advertises this in a response header named <code>Alt-Svc</code>, and the browser
+      can switch to QUIC on later requests. If anything fails, the browser falls back to HTTP/2
+      or HTTP/1.1, so older servers keep working.
+    </p>
+
+    <h2>Where HTTP Is Headed</h2>
+    <ul>
+      <li><strong>HTTP/3 keeps growing</strong> &ndash; all major browsers support it, and large content delivery networks such as Cloudflare offer it to their customers.</li>
+      <li><strong>Connection migration</strong> &ndash; QUIC identifies a connection by an ID instead of an IP address, so a download can keep going when a phone switches from Wi-Fi to cellular.</li>
+      <li><strong>Older versions are not going away</strong> &ndash; HTTP/1.1 is still common for simple tools and older servers. RFC 9110 now defines what HTTP messages mean separately from how each version sends them, so all versions share the same methods, status codes, and headers.</li>
+    </ul>
   </main>
 
   <footer id="site-footer">

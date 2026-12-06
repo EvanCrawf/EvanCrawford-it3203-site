@@ -93,6 +93,49 @@
       the cost barrier for website owners. Browsers now mark plain HTTP pages as
       &ldquo;Not Secure,&rdquo; and most web traffic today is sent over HTTPS.
     </p>
+        <!-- Milestone 3: Certificates and common HTTPS problems -->
+    <h2>Certificates and the Chain of Trust</h2>
+    <p>
+      A website's certificate works like a digital ID card. It lists the domain name, an
+      expiration date, and the site's public key, and it is signed by a
+      <strong>certificate authority (CA)</strong>. Browsers and operating systems come with a
+      built-in list of trusted root CAs. The browser follows the chain of signatures from the
+      site's certificate back to one of those roots. If the chain is broken, the name does not
+      match, or the certificate has expired, the browser shows a full-page warning.
+    </p>
+
+    <h2>Common HTTPS Problems and Defenses</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Problem</th>
+          <th>What Happens</th>
+          <th>Defense</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>SSL stripping</td>
+          <td>An attacker on the network keeps the user on plain HTTP so they never reach the secure version of the site.</td>
+          <td>The HSTS header tells the browser to always use HTTPS for that site.</td>
+        </tr>
+        <tr>
+          <td>Mixed content</td>
+          <td>An HTTPS page loads a script or image over plain HTTP, which can be read or changed.</td>
+          <td>Browsers block or upgrade mixed content, and sites should load every file over HTTPS.</td>
+        </tr>
+        <tr>
+          <td>Expired certificate</td>
+          <td>Visitors see a security warning, and many leave the site.</td>
+          <td>Automatic renewal, such as Let's Encrypt certificates renewed by an ACME client.</td>
+        </tr>
+        <tr>
+          <td>Fake certificate</td>
+          <td>An attacker tries to get a certificate for a domain they do not own.</td>
+          <td>Certificate Transparency logs record every certificate so domain owners can spot fakes.</td>
+        </tr>
+      </tbody>
+    </table>
   </main>
 
   <footer id="site-footer">
